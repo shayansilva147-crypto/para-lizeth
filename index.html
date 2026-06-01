@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema Antony v2.0</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b,#334155);
+    color:white;
+    overflow-x:hidden;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero-content{
+    max-width:900px;
+}
+
+.hero h1{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:1.2rem;
+    color:#cbd5e1;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 35px;
+    border-radius:50px;
+    background:#3b82f6;
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+.section{
+    max-width:1100px;
+    margin:auto;
+    padding:70px 20px;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:2.2rem;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:rgba(255,255,255,.08);
+    border-radius:20px;
+    padding:25px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card-content{
+    display:none;
+    margin-top:15px;
+    color:#dbeafe;
+}
+
+.stats{
+    text-align:center;
+    background:rgba(255,255,255,.08);
+    border-radius:20px;
+    padding:30px;
+    margin-top:40px;
+}
+
+.bar{
+    width:100%;
+    background:#1e293b;
+    border-radius:20px;
+    margin:10px 0;
+}
+
+.fill{
+    height:20px;
+    border-radius:20px;
+    background:#3b82f6;
+}
+
+.center{
+    text-align:center;
+}
+
+.big-button{
+    margin-top:20px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:18px;
+    background:#22c55e;
+    color:white;
+}
+
+.result{
+    display:none;
+    margin-top:25px;
+    background:rgba(255,255,255,.08);
+    padding:25px;
+    border-radius:20px;
+    line-height:1.8;
+}
+
+.footer{
+    text-align:center;
+    padding:50px;
+    color:#cbd5e1;
+}
+
+@media(max-width:768px){
+    .hero h1{
+        font-size:2rem;
+    }
+
+    .hero p{
+        font-size:1rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>🚀 Sistema de Recuperación de Amistad v2.0</h1>
+
+<p>
+Hola Lizeth.
+Este sistema fue desarrollado por Antony para presentar un pequeño informe
+con fines recreativos y amistosos.
+</p>
+
+<a href="#contenido" class="btn">Iniciar Diagnóstico</a>
+
+</div>
+
+</section>
+
+<section id="contenido" class="section">
+
+<h2 class="title">📋 Reporte del Sistema</h2>
+
+<div class="cards">
+
+<div class="card" onclick="toggleCard(this)">
+<h3>⚽ Archivo Histórico</h3>
+
+<div class="card-content">
+Se registró una salida oficial para comer y jugar.
+
+Resultado certificado de las mesitas de fútbol:
+
+🏆 Antony: 1
+
+😅 Lizeth: 0
+
+Las apelaciones siguen siendo evaluadas por el comité correspondiente.
+</div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+<h3>🧠 Lo que aprendí</h3>
+
+<div class="card-content">
+Después de varios análisis se concluyó que el orgullo
+no suele ayudar demasiado.
+
+La comunicación normalmente funciona mejor.
+</div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+<h3>😊 Estadísticas de Lizeth</h3>
+
+<div class="card-content">
+Sonrisas detectadas: Nivel excelente.
+
+Caras serias: Aceptables.
+
+Cara de mala: Detectada ocasionalmente 😂
+
+Conclusión:
+La versión sonriente siempre obtiene mejores reseñas.
+</div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+<h3>🎯 Objetivo</h3>
+
+<div class="card-content">
+Esta página no busca convencerte de nada.
+
+Solo compartir un recuerdo divertido,
+sacarte una sonrisa y mostrar que reflexioné sobre algunas cosas.
+</div>
+</div>
+
+</div>
+
+<div class="stats">
+
+<h2>📊 Centro de Estadísticas</h2>
+
+<p>Sonrisas de Lizeth</p>
+<div class="bar">
+<div class="fill" style="width:100%"></div>
+</div>
+
+<p>Orgullo de Antony</p>
+<div class="bar">
+<div class="fill" style="width:25%"></div>
+</div>
+
+<p>Probabilidad de recordar las mesitas de fútbol</p>
+<div class="bar">
+<div class="fill" style="width:99%"></div>
+</div>
+
+</div>
+
+<div class="center">
+
+<button class="big-button" onclick="mostrarMensaje()">
+🔍 Analizar Caso
+</button>
+
+<div class="result" id="resultado">
+
+<h2>Resultado del Diagnóstico</h2>
+
+<br>
+
+🔍 Analizando...
+
+<br><br>
+
+✅ Diagnóstico completado.
+
+<br><br>
+
+Hola Lizeth.
+
+No hice esta página para insistir ni para incomodarte.
+
+La hice porque me pareció una forma diferente y un poco más divertida
+de compartir algunas ideas.
+
+Reconozco que hubo situaciones que pudieron manejarse mejor y que siempre
+hay cosas que aprender.
+
+Pero también quería recordar oficialmente que existe un registro histórico
+que demuestra que en las mesitas de fútbol hubo una victoria de Antony. 😎⚽
+
+Más allá de las bromas, espero que estés bien,
+que sigas avanzando en tus metas y que tengas muchos motivos para sonreír.
+
+Porque, siendo sincero, prefiero la versión de Lizeth que sonríe
+a la versión que pone cara de mala. 😅
+
+Gracias por tomarte el tiempo de leer esto.
+
+👨‍💻 Antony
+
+</div>
+
+</div>
+
+</section>
+
+<div class="footer">
+
+💙 Sistema de Recuperación de Amistad v2.0
+
+<br><br>
+
+Compatible con:
+📱 Celular
+💻 PC
+😊 Sonrisas
+
+</div>
+
+<script>
+
+function toggleCard(card){
+    let content = card.querySelector('.card-content');
+
+    if(content.style.display === 'block'){
+        content.style.display = 'none';
+    }else{
+        content.style.display = 'block';
+    }
+}
+
+function mostrarMensaje(){
+    document.getElementById('resultado').style.display='block';
+
+    document.getElementById('resultado').scrollIntoView({
+        behavior:'smooth'
+    });
+}
+
+</script>
+
+</body>
+</html>
